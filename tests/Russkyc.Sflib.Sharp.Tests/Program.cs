@@ -38,6 +38,7 @@ internal static class Program
                 TestRepair.Run(dir);
                 TestSources.Run(dir);
                 TestSplitExtra.Run(dir);
+                TestAsync.Run(dir);
             }
             catch (Exception ex)
             {

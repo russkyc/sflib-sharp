@@ -38,6 +38,7 @@ Console.WriteLine($"{stats.KeptSamples} samples, {stats.SampleBytes} PCM bytes")
 - Repairs files with duplicate trailing data (dry run by default, only truncates exact copies)
 - Loads only INFO and `pdta` tables; streams PCM in 64 KiB chunks with bounded memory
 - Native AOT and Android ready, including borrowed `SafeFileHandle` and `ParcelFileDescriptor` loading
+- Core stays synchronous; thin `Task.Run` `*Async` wrappers are available for async call sites
 
 ## Splitting Options
 

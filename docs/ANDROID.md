@@ -118,5 +118,6 @@ Verified on an Infinix X1103 tablet (Android 16/API 36, arm64-v8a): 40 smoke che
 ## Mobile Notes
 
 - Loading reads only INFO and `pdta` tables; PCM streams in 64 KiB chunks during splits.
-- Batch splitting is sequential; run it on a background thread and pass a `CancellationToken`.
+- Batch splitting is sequential; run it on a background thread or use the thin `*Async` wrappers (`SplitToFileAsync`, `SplitToStreamAsync`, `SplitBatchAsync`, and so on) with a `CancellationToken`.
+- The async wrappers use one thread-pool thread per call; `SplitBatchAsync` still processes presets sequentially. Serialize multiple concurrent splits behind one worker or `SemaphoreSlim(1, 1)`.
 - One `SoundFont` is single-threaded. Use separate handles for concurrent work.

@@ -35,6 +35,26 @@ RepairResult info = SoundFont.RepairFile("input.sf2");
 RepairResult repaired = SoundFont.RepairFile("input.sf2", truncate: true);
 ```
 
+### Async Wrappers
+
+The engine is synchronous; these are thin `Task.Run` wrappers for consumer convenience. One thread-pool thread is used per call, and `SplitBatchAsync` still runs presets sequentially on one thread.
+
+```csharp
+Task<SoundFont> LoadAsync(string path, CancellationToken cancellationToken = default);
+Task<SoundFont> LoadAsync(ReadOnlyMemory<byte> data, CancellationToken cancellationToken = default);
+Task<SoundFont> LoadAsync(SafeFileHandle handle, bool ownsHandle = false, CancellationToken cancellationToken = default);
+Task<SoundFont> LoadAsync(Stream stream, bool leaveOpen = false, CancellationToken cancellationToken = default);
+Task<SoundFont> LoadAsync(ISoundFontSource source, CancellationToken cancellationToken = default);
+Task<RepairResult> RepairFileAsync(string path, bool truncate = false, CancellationToken cancellationToken = default);
+
+Task<SplitStatistics> SplitToFileAsync(int presetIndex, string path, SplitOptions? options = null, CancellationToken cancellationToken = default);
+Task<SplitStatistics> SplitToStreamAsync(int presetIndex, Stream destination, SplitOptions? options = null, CancellationToken cancellationToken = default);
+Task<SplitMemoryResult> SplitToMemoryAsync(int presetIndex, SplitOptions? options = null, CancellationToken cancellationToken = default);
+Task<IReadOnlyList<SplitItemResult>> SplitBatchAsync(SplitOptions options, CancellationToken cancellationToken = default);
+```
+
+Pass the same token to both the wrapper and the operation; cancellation before start returns a canceled task, and cancellation inside a split throws `OperationCanceledException` as usual. `EstimateSplitSize` stays synchronous because it does no I/O.
+
 `ISoundFontSource` has two members:
 
 ```csharp

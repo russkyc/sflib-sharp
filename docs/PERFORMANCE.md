@@ -49,7 +49,7 @@ These came from one run; storage speed and thermal state will move them. Load st
 - The resampler copies input floats into its history buffer one at a time. Resampling is optional and the 48-tap multiply-add loop dominates anyway.
 - No memory-mapped files. Mapping does not help Android content descriptors or custom sources, and positional 64 KiB reads already reach around 1 GB/s from the file cache.
 - Batch splitting is sequential: one output file open at a time keeps cancellation and cleanup simple and avoids storage contention on phones.
-- No async API. Callers can wrap the synchronous work in `Task.Run` with a `CancellationToken`.
+- Core stays synchronous. The `*Async` methods are thin `Task.Run` wrappers to cut consumer boilerplate; `SplitBatchAsync` still uses one worker thread for the whole sequential batch.
 
 ## Reproducing
 

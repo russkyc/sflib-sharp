@@ -21,12 +21,13 @@ Russkyc.Sflib.Sharp is a pure managed C# library for reading, repairing and spli
 5. [Splitting a Font](#splitting-a-font)
 6. [Metadata and Names](#metadata-and-names)
 7. [Batch Splitting](#batch-splitting)
-8. [Repairing Doubled Files](#repairing-doubled-files)
-9. [Progress and Cancellation](#progress-and-cancellation)
-10. [Errors and Warnings](#errors-and-warnings)
-11. [Android](#android)
-12. [Performance](#performance)
-13. [Documentation](#documentation)
+8. [Async Wrappers](#async-wrappers)
+9. [Repairing Doubled Files](#repairing-doubled-files)
+10. [Progress and Cancellation](#progress-and-cancellation)
+11. [Errors and Warnings](#errors-and-warnings)
+12. [Android](#android)
+13. [Performance](#performance)
+14. [Documentation](#documentation)
 
 ## Installation
 
@@ -244,6 +245,22 @@ Supported placeholders are `{bank}` and `{prog}` (output values), `{name}` (clea
 The `{name}` cleanup keeps filenames safe on every platform: forbidden and control characters become spaces, runs of spaces collapse, leading/trailing spaces and dots are trimmed, words split at case changes (`PadVoiceOne` becomes `Pad Voice One`, `ABCVoice` becomes `ABC Voice`, `eDrum` becomes `E Drum`), first letters are capitalized, UTF-8 is cut at 100 bytes, reserved Windows device names get `_`, and an empty result becomes `preset`.
 
 Duplicate names are resolved automatically: the first preset keeps the name, later ones get `-2`, `-3`, and so on before the extension. A failed preset records its status and error and deletes its partial file; the batch continues. Per-preset failures and cancellation never throw - inspect each `SplitItemResult`.
+
+## Async Wrappers
+
+The core is synchronous, and that does not change. The `*Async` methods are thin `Task.Run` wrappers so consumer code can avoid boilerplate when it already works with `async`/`await`:
+
+```csharp
+using SoundFont font = await SoundFont.LoadAsync("input.sf2", cancellationToken);
+SplitStatistics stats = await font.SplitToFileAsync(0, "out.sf2", options, cancellationToken);
+IReadOnlyList<SplitItemResult> results = await font.SplitBatchAsync(batchOptions, cancellationToken);
+```
+
+- Available on load overloads, `RepairFileAsync`, `SplitToFileAsync`, `SplitToStreamAsync`, `SplitToMemoryAsync` and `SplitBatchAsync`.
+- Each call uses one thread-pool thread for its duration. `SplitBatchAsync` still runs presets sequentially on one thread, so it does not multiply worker threads per preset.
+- Pass your `CancellationToken`; it cancels before work starts and is checked inside splits as usual. `Progress` callbacks from `Progress<T>` created on a UI thread marshal back automatically.
+- The async wrapper does not make a `SoundFont` thread-safe. Run one operation per font at a time.
+- If you start many splits at once, serialize them behind one background worker or `SemaphoreSlim(1, 1)`.
 
 ## Repairing Doubled Files
 

@@ -66,6 +66,7 @@ These are intentional. They are written down so nobody "fixes" them by accident.
 - **Getters throw, finders return null.** `Get*` throws `ArgumentOutOfRangeException`; `FindPreset*` returns `int?`. `GetZone` excludes the terminal bag, while `GetGenerator` and `GetModulator` include the terminal zero record. Some `SoundFontStatus` values are reserved and never thrown.
 - **Ownership on failure.** Owned handles, streams and sources are disposed even if loading fails; borrowed handles and `leaveOpen` streams stay open. Input streams must be seekable - we will not silently buffer one for you.
 - **Fixed limits.** 2 GiB − 1 for input and output on every platform, 256 MiB for a memory split checked before allocation, and an exact estimate shared with the writer.
+- **Synchronous core, thin async wrappers.** The engine does not use async I/O. `LoadAsync`, `RepairFileAsync`, `SplitToFileAsync`, `SplitToStreamAsync`, `SplitToMemoryAsync` and `SplitBatchAsync` are `Task.Run` wrappers to cut consumer boilerplate. One worker thread per call, one operation per font at a time; batch still runs presets sequentially.
 
 ## Tests
 

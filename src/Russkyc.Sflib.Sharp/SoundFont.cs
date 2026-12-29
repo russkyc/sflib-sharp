@@ -175,6 +175,24 @@ public sealed class SoundFont : IDisposable
         return LoadFromSource(source);
     }
 
+    public static Task<SoundFont> LoadAsync(string path, CancellationToken cancellationToken = default) =>
+        Task.Run(() => Load(path), cancellationToken);
+
+    public static Task<SoundFont> LoadAsync(ReadOnlyMemory<byte> data, CancellationToken cancellationToken = default) =>
+        Task.Run(() => Load(data), cancellationToken);
+
+    public static Task<SoundFont> LoadAsync(SafeFileHandle handle, bool ownsHandle = false, CancellationToken cancellationToken = default) =>
+        Task.Run(() => Load(handle, ownsHandle), cancellationToken);
+
+    public static Task<SoundFont> LoadAsync(Stream stream, bool leaveOpen = false, CancellationToken cancellationToken = default) =>
+        Task.Run(() => Load(stream, leaveOpen), cancellationToken);
+
+    public static Task<SoundFont> LoadAsync(ISoundFontSource source, CancellationToken cancellationToken = default) =>
+        Task.Run(() => Load(source), cancellationToken);
+
+    public static Task<RepairResult> RepairFileAsync(string path, bool truncate = false, CancellationToken cancellationToken = default) =>
+        Task.Run(() => RepairFile(path, truncate), cancellationToken);
+
     public static RepairResult RepairFile(string path, bool truncate = false)
     {
         ArgumentNullException.ThrowIfNull(path);
@@ -541,6 +559,18 @@ public sealed class SoundFont : IDisposable
         ArgumentNullException.ThrowIfNull(options);
         return Splitter.SplitBatch(_data, options, cancellationToken);
     }
+
+    public Task<SplitStatistics> SplitToFileAsync(int presetIndex, string path, SplitOptions? options = null, CancellationToken cancellationToken = default) =>
+        Task.Run(() => SplitToFile(presetIndex, path, options, cancellationToken), cancellationToken);
+
+    public Task<SplitStatistics> SplitToStreamAsync(int presetIndex, Stream destination, SplitOptions? options = null, CancellationToken cancellationToken = default) =>
+        Task.Run(() => SplitToStream(presetIndex, destination, options, cancellationToken), cancellationToken);
+
+    public Task<SplitMemoryResult> SplitToMemoryAsync(int presetIndex, SplitOptions? options = null, CancellationToken cancellationToken = default) =>
+        Task.Run(() => SplitToMemory(presetIndex, options, cancellationToken), cancellationToken);
+
+    public Task<IReadOnlyList<SplitItemResult>> SplitBatchAsync(SplitOptions options, CancellationToken cancellationToken = default) =>
+        Task.Run(() => SplitBatch(options, cancellationToken), cancellationToken);
 
     public void Dispose()
     {

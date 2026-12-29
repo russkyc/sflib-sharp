@@ -14,8 +14,8 @@
     <RepositoryType>git</RepositoryType>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageId>Russkyc.Sflib.Sharp</PackageId>
-    <Version>1.0.0</Version>
-    <PackageReleaseNotes>Initial release</PackageReleaseNotes>
+    <Version>1.1.0</Version>
+    <PackageReleaseNotes>Add thin Task.Run async wrappers for loading, repair, splitting and batch splitting</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>PACKAGE_README.md</PackageReadmeFile>
     <PackageTags>soundfont;sf2;audio;music;nativeaot;android</PackageTags>
