@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Russkyc.Sflib.Sharp/Russkyc.Sflib.Sharp.csproj" />
+  <Project Path="tests/Russkyc.Sflib.Sharp.Tests/Russkyc.Sflib.Sharp.Tests.csproj" />
+  <Project Path="benchmarks/Russkyc.Sflib.Sharp.Benchmarks/Russkyc.Sflib.Sharp.Benchmarks.csproj" />
+</Solution>

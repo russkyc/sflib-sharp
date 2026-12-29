@@ -1,0 +1,16 @@
+bin/
+obj/
+publish/
+aspire-output/
+**/bin/
+**/obj/
+*.user
+.vs/
+sflib_batch_out/
+sflib_roundtrip_out/
+sflib_repair_out/
+scratch/
+
+nupkgs/
+*.nupkg
+*.snupkg

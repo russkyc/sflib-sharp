@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <Title>Russkyc.Sflib.Sharp</Title>
+    <Authors>russkyc</Authors>
+    <Description>Pure managed C# library for reading, repairing and splitting SoundFont 2 (.sf2) files. Native AOT ready, bounded memory, byte-exact split output.</Description>
+    <Copyright>Russell Camo (russkyc) 2026</Copyright>
+    <PackageProjectUrl>https://github.com/russkyc/sflib-sharp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/russkyc/sflib-sharp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageId>Russkyc.Sflib.Sharp</PackageId>
+    <Version>1.0.0</Version>
+    <PackageReleaseNotes>Initial release</PackageReleaseNotes>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>PACKAGE_README.md</PackageReadmeFile>
+    <PackageTags>soundfont;sf2;audio;music;nativeaot;android</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\..\PACKAGE_README.md" Pack="true" PackagePath="\" Link="PACKAGE_README.md" />
+  </ItemGroup>
+</Project>
